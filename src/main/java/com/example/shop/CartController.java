@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/api/cart")
@@ -18,7 +19,7 @@ public class CartController {
     private final UserRepository users;
 
     record CartRequest(@NotNull Long productId, @NotNull @Min(1) Integer quantity) {}
-    record CartLine(Long id, Long productId, String name, Double price, int quantity) {}
+    record CartLine(Long id, Long productId, String name, BigDecimal price, int quantity) {}
 
     @GetMapping
     public List<CartLine> view(Principal principal) {

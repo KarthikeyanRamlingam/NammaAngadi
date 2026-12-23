@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "products")
@@ -27,9 +28,8 @@ public class Product {
 
     @NotNull(message = "Price is required")
     @DecimalMin(value = "0.01", message = "Price must be greater than zero")
-    @Column(nullable = false)
-    private Double price;
-
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal price;
     @NotNull(message = "Stock is required")
     @Min(value = 0, message = "Stock cannot be negative")
     @Column(nullable = false)

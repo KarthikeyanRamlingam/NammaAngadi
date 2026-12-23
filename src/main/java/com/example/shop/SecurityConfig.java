@@ -24,6 +24,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**", "/api/hello", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**").permitAll()
                 .requestMatchers("/api/products/**", "/api/categories/**").hasRole("ADMIN")
+                .requestMatchers("/api/payments/webhook", "/pay-test.html").permitAll()
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e
                 .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
