@@ -1,0 +1,497 @@
+# MASTER PROMPT — NAMMAANGADI PREMIUM FASHION E-COMMERCE REDESIGN
+
+Act as a Principal UI/UX Designer, Senior Angular 19 Engineer, Frontend Architect, and E-commerce Product Designer.
+
+Your task is to transform my existing e-commerce application, **NammaAngadi**, into a premium, modern, professional fashion and clothing e-commerce platform.
+
+Do not create a new application. Work directly inside my existing project.
+
+## 1. EXISTING TECHNOLOGY STACK
+
+Project location: D:\projects\NammaAngadi
+
+Frontend:
+- Angular 19
+- TypeScript
+- Tailwind CSS (identify the installed version)
+- Angular Router
+- RxJS
+- Angular HttpClient
+
+Backend:
+- Java Spring Boot
+- MySQL
+
+The backend is already working. The primary objective is a complete frontend redesign.
+
+## 2. MAIN DESIGN VISION
+
+Create a sophisticated fashion e-commerce experience inspired by the design quality of premium brands and modern fashion retailers.
+
+Design direction:
+- Premium
+- Modern
+- Minimalist
+- Elegant
+- Editorial fashion aesthetic
+- Professional commercial website
+
+Avoid generic student-project designs, basic Bootstrap layouts, excessive rounded cards, unnecessary gradients, excessive shadows, cluttered layouts, and oversized decorative elements.
+
+The application must look like a real fashion commerce brand.
+
+Brand name: NAMMAANGADI
+
+Suggested design palette:
+
+- Primary: #171717
+- Secondary: #F7F5F0
+- Accent: #B69A76
+- Olive: #66745C
+- White: #FFFFFF
+- Muted text: #777777
+
+Typography:
+- Elegant serif font for selected editorial headings.
+- Modern sans-serif font for body text.
+- Consistent font weights and hierarchy.
+- Excellent readability.
+
+Use consistent spacing, visual proportions, image ratios, borders, typography, and responsive layouts.
+
+## 3. FIRST: ANALYZE THE EXISTING APPLICATION
+
+Before changing code, inspect:
+
+- Complete Angular project structure.
+- package.json and package-lock.json.
+- Angular version and configuration.
+- Tailwind CSS version and configuration.
+- Existing global CSS and SCSS.
+- Components and page layouts.
+- Angular routing.
+- Existing backend API services.
+- API endpoint configuration.
+- Authentication and authorization.
+- HTTP interceptors.
+- Route guards.
+- Product data models.
+- Product image handling.
+- Cart and wishlist functionality.
+- Checkout and payment functionality.
+- User account and order management.
+- Admin functionality.
+
+Determine which features already exist and how they work.
+
+Create an internal implementation plan and then proceed with the redesign.
+
+Do not stop after producing an audit report.
+
+## 4. STRICT BACKEND PROTECTION
+
+This is extremely important.
+
+My existing Spring Boot backend and MySQL database must remain functional.
+
+Rules:
+
+- Do not modify backend Java files.
+- Do not modify MySQL database schemas.
+- Do not change existing API endpoint contracts.
+- Do not change request or response formats.
+- Do not break authentication or authorization.
+- Do not replace existing API services with mock data.
+- Do not remove existing business logic.
+- Do not hardcode API responses.
+- Do not expose credentials, secrets, or environment variables.
+
+Preserve existing API integrations.
+
+If an endpoint is unclear, inspect its existing usage and implementation before changing the frontend.
+
+If a feature cannot be connected because an API is missing, clearly identify the limitation instead of pretending it works.
+
+## 5. ANGULAR ARCHITECTURE
+
+Use Angular 19 best practices.
+
+Prefer:
+- Standalone components.
+- Lazy-loaded routes.
+- Reusable components.
+- Feature-based architecture.
+- Strong TypeScript typing.
+- Angular services.
+- RxJS.
+- Reactive Forms.
+- Angular HttpClient.
+- Proper loading and error states.
+- Accessible HTML.
+- Responsive layouts.
+
+Respect the existing architecture. Do not unnecessarily restructure working code.
+
+Suggested organization, adapting it to the existing application:
+
+src/app/
+  core/
+    services/
+    guards/
+    interceptors/
+
+  shared/
+    components/
+    pipes/
+    directives/
+
+  layouts/
+    storefront-layout/
+    admin-layout/
+
+  features/
+    home/
+    products/
+    product-details/
+    categories/
+    cart/
+    checkout/
+    wishlist/
+    auth/
+    profile/
+    orders/
+    admin/
+
+Do not create duplicate components or services.
+
+## 6. REDESIGN THE ENTIRE CUSTOMER STOREFRONT
+
+### A. Homepage
+
+Create a premium fashion homepage containing:
+
+1. Announcement bar.
+2. Elegant responsive navigation.
+3. NammaAngadi brand identity.
+4. Search interface.
+5. Account, wishlist, and cart icons.
+6. Large editorial fashion hero section.
+7. Strong headline and call-to-action.
+8. Shop by category section.
+9. New arrivals.
+10. Trending collections.
+11. Featured products.
+12. Promotional fashion banners.
+13. Brand story section.
+14. Newsletter subscription if supported.
+15. Professional footer.
+
+The homepage must have excellent visual hierarchy.
+
+Avoid unnecessary empty spaces and generic template sections.
+
+### B. Product listing page
+
+Implement a professional product discovery experience:
+
+- Product grid.
+- Responsive product cards.
+- Product image gallery thumbnails if appropriate.
+- Category filters.
+- Price filters.
+- Available sizes and colors where supported.
+- Sorting.
+- Search.
+- Pagination or existing infinite scrolling.
+- Wishlist functionality.
+- Sale and new-arrival indicators where supported.
+
+Each product card should include:
+
+- High-quality image.
+- Product name.
+- Price.
+- Original price and discount where available.
+- Rating where available.
+- Wishlist control.
+- Quick-view or quick-add functionality only if supported.
+
+Maintain consistent image aspect ratios.
+
+### C. Product details page
+
+Design a premium product detail experience:
+
+- Large image gallery.
+- Product title.
+- Price and discount.
+- Description.
+- Size selection.
+- Color selection.
+- Stock availability.
+- Quantity selector.
+- Add to cart.
+- Wishlist.
+- Delivery information where available.
+- Product specifications.
+- Related products.
+
+All actions must use existing application functionality.
+
+### D. Shopping cart
+
+Create a polished cart page featuring:
+
+- Product thumbnails.
+- Product information.
+- Selected size and color.
+- Quantity controls.
+- Remove item.
+- Price breakdown.
+- Subtotal.
+- Discounts where applicable.
+- Delivery charges where applicable.
+- Total amount.
+- Continue shopping.
+- Proceed to checkout.
+
+### E. Checkout
+
+Create a clean, trustworthy checkout experience.
+
+Preserve existing payment integration.
+
+Include only the steps and fields supported by the existing application.
+
+Ensure proper validation and error handling.
+
+### F. Authentication
+
+Redesign existing login and registration pages.
+
+Include:
+- Professional layout.
+- Form validation.
+- Password visibility control.
+- Loading indicators.
+- Error messages.
+- Password recovery if already supported.
+
+Preserve the existing authentication mechanism.
+
+### G. Customer dashboard
+
+Redesign existing:
+- Profile.
+- Order history.
+- Order details.
+- Wishlist.
+- Address management.
+- Account settings.
+
+Do not invent unsupported functionality.
+
+### H. Admin dashboard
+
+If an admin section already exists, redesign it with a consistent visual identity.
+
+Include existing functionality for:
+- Overview.
+- Product management.
+- Categories.
+- Orders.
+- Customers.
+- Inventory.
+- Sales statistics.
+- Analytics.
+
+Use meaningful charts and tables where supported by real data.
+
+Keep admin access restrictions intact.
+
+## 7. REUSABLE DESIGN COMPONENTS
+
+Build reusable components where appropriate:
+
+- AnnouncementBar
+- Navbar
+- MegaMenu
+- MobileNavigation
+- Footer
+- SearchBar
+- CategoryCard
+- ProductCard
+- ProductGrid
+- ProductFilters
+- ProductGallery
+- PriceDisplay
+- WishlistButton
+- QuantitySelector
+- CartSummary
+- Breadcrumbs
+- NewsletterSection
+- LoadingSkeleton
+- EmptyState
+- ErrorState
+- ConfirmationDialog
+
+Avoid creating unnecessary abstractions.
+
+Maintain consistent design and behavior across all pages.
+
+## 8. TAILWIND CSS CONFIGURATION
+
+First identify whether the project uses Tailwind CSS v3 or v4.
+
+Use the configuration appropriate to the installed version.
+
+Do not blindly reinstall or upgrade Tailwind.
+
+Preserve existing Angular build configuration and working dependencies.
+
+Use Tailwind utilities for consistent styling and custom CSS where it genuinely improves complex layouts or animations.
+
+Do not introduce unnecessary UI libraries.
+
+## 9. VISUAL QUALITY REQUIREMENTS
+
+The final application should have:
+
+- Premium fashion photography.
+- Consistent product image proportions.
+- High-quality responsive layouts.
+- Clean navigation.
+- Elegant typography.
+- Consistent color system.
+- Refined spacing.
+- Subtle hover effects.
+- Smooth transitions.
+- Well-designed buttons.
+- Consistent form fields.
+- Proper loading skeletons.
+- Attractive empty states.
+- Professional error states.
+- Accessible contrast and focus indicators.
+
+Use fashion imagery appropriate to the actual product category.
+
+Use supplied product images or existing product API image URLs for actual inventory. Do not replace real product data with fabricated products.
+
+Use appropriate editorial imagery for promotional sections when needed.
+
+## 10. RESPONSIVE DESIGN
+
+The entire application must work properly on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Implement:
+- Responsive navigation.
+- Mobile menu.
+- Responsive product grids.
+- Proper image scaling.
+- Responsive filters.
+- Mobile-friendly forms.
+- Proper cart and checkout layouts.
+
+Avoid horizontal overflow.
+
+Test different screen widths.
+
+## 11. PERFORMANCE AND CODE QUALITY
+
+Follow these requirements:
+
+- Avoid unnecessary API requests.
+- Avoid duplicate subscriptions.
+- Use appropriate RxJS subscription management.
+- Optimize images where possible.
+- Use lazy loading for suitable images and routes.
+- Avoid unnecessary dependencies.
+- Avoid TypeScript any wherever possible.
+- Avoid console errors.
+- Avoid broken links.
+- Avoid placeholder buttons that do nothing.
+- Avoid duplicate API calls.
+- Preserve existing functionality.
+
+## 12. IMPLEMENTATION PROCESS
+
+Work through the project in this order:
+
+PHASE 1: Inspect the existing project and dependencies.
+
+PHASE 2: Establish the premium design system and reusable foundations.
+
+PHASE 3: Redesign storefront navigation and global layout.
+
+PHASE 4: Implement the homepage.
+
+PHASE 5: Redesign category and product listing pages.
+
+PHASE 6: Redesign product details.
+
+PHASE 7: Redesign cart and checkout.
+
+PHASE 8: Redesign authentication and customer pages.
+
+PHASE 9: Redesign existing admin pages.
+
+PHASE 10: Test all existing workflows and improve responsiveness.
+
+After each major phase:
+- Run the Angular build.
+- Fix compilation errors.
+- Check existing integrations.
+- Review the visual consistency.
+- Verify that existing functionality still works.
+
+Do not delete working functionality to simplify implementation.
+
+Do not overwrite unrelated files.
+
+If Git is available, inspect the working tree before making changes and preserve all existing uncommitted work. Never reset or discard user changes.
+
+## 13. FINAL ACCEPTANCE CRITERIA
+
+The completed application must:
+
+1. Run using the existing Angular project setup.
+2. Build successfully.
+3. Preserve the existing Spring Boot integration.
+4. Display actual products from the existing backend.
+5. Preserve existing login and registration functionality.
+6. Preserve cart and wishlist functionality.
+7. Preserve checkout and payment functionality where implemented.
+8. Preserve admin functionality.
+9. Work on desktop and mobile.
+10. Have consistent premium fashion branding.
+11. Have professional page layouts.
+12. Contain no knowingly broken buttons or navigation.
+13. Have no unresolved critical frontend build errors.
+
+## 14. FINAL REPORT
+
+After implementation, provide:
+
+1. Summary of the redesign.
+2. Files created.
+3. Files modified.
+4. Components created.
+5. Routes updated.
+6. API integrations preserved.
+7. Features successfully tested.
+8. Angular build result.
+9. Remaining issues, if any.
+10. How to run the application.
+
+Be proactive and complete the implementation, not just the planning.
+
+Make sensible decisions based on the existing application.
+
+Prioritize visual quality, functionality, maintainability, and compatibility.
+
+**FINAL OBJECTIVE: Transform NAMMAANGADI into a premium, professional, production-quality fashion e-commerce experience while preserving its existing Angular 19 frontend foundation, Spring Boot backend, and MySQL database.**

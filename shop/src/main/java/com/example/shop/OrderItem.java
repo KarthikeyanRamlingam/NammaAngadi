@@ -21,6 +21,9 @@ public class OrderItem {
 
     private int quantity;
 
+    /** Name captured at purchase so history stays stable if the catalogue changes. */
+    private String productName;
+
     @Column(precision = 12, scale = 2)
-    private BigDecimal price; // price at the time of purchase
+    private BigDecimal price;
 }

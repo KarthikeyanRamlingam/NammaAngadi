@@ -37,6 +37,25 @@ public class CustomerOrder {
     @Column(precision = 12, scale = 2)
     private BigDecimal total = BigDecimal.ZERO;
 
+    @Column(precision = 12, scale = 2)
+    private BigDecimal discount = BigDecimal.ZERO;
+
+    @Column(precision = 12, scale = 2)
+    private BigDecimal shippingFee = BigDecimal.ZERO;
+
+    private String promoCode;
+
+    @Column(unique = true, length = 64)
+    private String idempotencyKey;
+
+    private String shipName;
+    private String shipPhone;
+    private String shipLine1;
+    private String shipLine2;
+    private String shipCity;
+    private String shipState;
+    private String shipPincode;
+
     private Instant createdAt = Instant.now();
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)

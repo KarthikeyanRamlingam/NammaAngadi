@@ -19,7 +19,8 @@ public class CartController {
     private final UserRepository users;
 
     record CartRequest(@NotNull Long productId, @NotNull @Min(1) Integer quantity) {}
-    record CartLine(Long id, Long productId, String name, BigDecimal price, int quantity) {}
+    record CartLine(Long id, Long productId, String name, BigDecimal price, int quantity,
+                    int stock, String imageUrl, String slug, String unit) {}
 
     @GetMapping
     public List<CartLine> view(Principal principal) {
@@ -54,7 +55,8 @@ public class CartController {
     }
 
     private CartLine toLine(CartItem i) {
-        return new CartLine(i.getId(), i.getProduct().getId(), i.getProduct().getName(),
-                i.getProduct().getPrice(), i.getQuantity());
+        Product p = i.getProduct();
+        return new CartLine(i.getId(), p.getId(), p.getName(), p.getPrice(), i.getQuantity(),
+                p.getStock() == null ? 0 : p.getStock(), p.getImageUrl(), p.getSlug(), p.getUnit());
     }
 }

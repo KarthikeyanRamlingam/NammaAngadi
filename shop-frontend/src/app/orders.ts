@@ -1,73 +1,230 @@
 import { CurrencyPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
-
-declare const Razorpay: any;
-
-interface Order {
-  id: number; status: string; total: number;
-  items: { productId: number; name: string; quantity: number; price: number }[];
-}
+import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { formatDate, orderStatusLabel } from './format';
+import { Icon } from './icon';
+import { StoreOrder } from './models';
+import { PayClient } from './pay.service';
+import { Seo } from './seo';
+import { Toasts } from './toast';
+import { ConfirmDialog, EmptyState } from './ui';
 
 @Component({
   selector: 'app-orders',
-  imports: [CurrencyPipe],
+  imports: [RouterLink, CurrencyPipe, Icon, EmptyState, ConfirmDialog],
   template: `
-    <h2>My orders</h2>
-    <p>{{ message() }}</p>
-    @for (o of orders(); track o.id) {
-      <div>
-        <h3>Order #{{ o.id }} - {{ o.status }} - {{ o.total | currency:'INR' }}</h3>
-        @for (i of o.items; track i.productId) {
-          <div>{{ i.name }} x {{ i.quantity }}</div>
+    <div class="container page">
+      <header class="page-head">
+        <div>
+          <span class="eyebrow">Your account</span>
+          <h1>My Orders</h1>
+          <p class="muted">Track deliveries, complete pending payments and revisit past purchases.</p>
+        </div>
+        <a class="link-arrow" routerLink="/account"><app-icon name="user" [size]="15" /> Account &amp; addresses</a>
+      </header>
+
+      @if (loading()) {
+        <div class="orders-list" aria-busy="true" aria-label="Loading orders">
+          @for (i of [1, 2, 3]; track i) {
+            <div class="card-panel order-card">
+              <div class="skel skel-line w-30"></div>
+              <div class="skel skel-line w-60"></div>
+              <div class="skel skel-line w-40"></div>
+            </div>
+          }
+        </div>
+      } @else if (error()) {
+        <div class="error-state">
+          <app-icon name="refresh" [size]="26" />
+          <h2>We couldn't load your orders</h2>
+          <p>{{ error() }}</p>
+          <button type="button" class="btn" (click)="load()">Try again</button>
+        </div>
+      } @else if (!orders().length) {
+        <div class="card-panel empty-panel">
+          <app-empty-state
+            icon="orders"
+            title="No orders yet"
+            text="When you place an order, it will appear here with live status updates."
+            actionLabel="Start shopping"
+            [actionLink]="['/shop']" />
+        </div>
+      } @else {
+        @if (orders().length > 1) {
+          <div class="filter-tabs" role="tablist" aria-label="Filter orders by status">
+            <button type="button" role="tab" [attr.aria-selected]="filter() === 'ALL'" [class.active]="filter() === 'ALL'" (click)="filter.set('ALL')">
+              All <span>{{ orders().length }}</span>
+            </button>
+            @for (tab of statusTabs(); track tab) {
+              <button type="button" role="tab" [attr.aria-selected]="filter() === tab" [class.active]="filter() === tab" (click)="filter.set(tab)">
+                {{ label(tab) }} <span>{{ countOf(tab) }}</span>
+              </button>
+            }
+          </div>
         }
-        @if (o.status === 'PENDING_PAYMENT') {
-          <button (click)="pay(o)">Pay now</button>
-          <button (click)="cancel(o)">Cancel</button>
-        }
-      </div>
-    } @empty {
-      <p>No orders yet.</p>
-    }
+
+        <div class="orders-list">
+          @for (order of visibleOrders(); track order.id) {
+            <article class="card-panel order-card">
+              <header class="order-card-head">
+                <div>
+                  <span class="eyebrow">Order #{{ order.id }}</span>
+                  <h2>{{ order.items.length }} {{ order.items.length === 1 ? 'item' : 'items' }} · {{ order.total | currency: 'INR' : 'symbol' : '1.0-0' }}</h2>
+                </div>
+                <div class="order-head-meta">
+                  <span class="pill" [attr.data-status]="order.status">{{ label(order.status) }}</span>
+                  <span class="muted small">Placed {{ date(order.createdAt) }}</span>
+                </div>
+              </header>
+
+              <div class="order-items-row">
+                <div class="order-thumbs">
+                  @for (item of order.items.slice(0, 4); track item.productId) {
+                    <span class="order-thumb">
+                      @if (item.imageUrl) {
+                        <img [src]="item.imageUrl" [alt]="item.name" width="72" height="90" loading="lazy" />
+                      } @else {
+                        <span class="order-thumb-ph">NA</span>
+                      }
+                    </span>
+                  }
+                </div>
+                <div class="order-item-names">
+                  @for (item of order.items; track item.productId; let last = $last) {
+                    <span>{{ item.name }} <small>× {{ item.quantity }}</small>@if (!last) {, }</span>
+                  }
+                </div>
+              </div>
+
+              <footer class="order-card-foot">
+                @if (order.status === 'PENDING_PAYMENT') {
+                  <div class="order-pending-note">
+                    <app-icon name="lock" [size]="15" /> Payment pending — complete it to confirm your order.
+                  </div>
+                } @else {
+                  <span class="muted small">{{ order.shipCity ? 'Ships to ' + order.shipCity : 'Delivered across India' }}</span>
+                }
+                <div class="order-actions">
+                  @if (order.status === 'PENDING_PAYMENT') {
+                    <button type="button" class="btn btn-outline btn-sm" (click)="askCancel(order)">Cancel</button>
+                    <button type="button" class="btn btn-sm" (click)="pay(order)">
+                      Pay now <app-icon name="arrow-right" [size]="14" />
+                    </button>
+                  }
+                  <a class="btn btn-outline btn-sm" [routerLink]="['/orders', order.id]">View details</a>
+                </div>
+              </footer>
+            </article>
+          } @empty {
+            <div class="card-panel empty-panel">
+              <app-empty-state icon="orders" title="No orders with this status" text="Try another filter to see your full order history."
+                               actionLabel="Show all orders" (action)="filter.set('ALL')" />
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <app-confirm-dialog
+      [open]="cancelTarget() !== null"
+      title="Cancel this order?"
+      [message]="'Order #' + (cancelTarget()?.id ?? '') + ' will be cancelled and any reserved stock released.'"
+      confirmLabel="Cancel order"
+      cancelLabel="Keep order"
+      [danger]="true"
+      (confirmed)="confirmCancel()"
+      (cancelled)="cancelTarget.set(null)" />
   `
 })
 export class Orders {
   private http = inject(HttpClient);
-  orders = signal<Order[]>([]);
-  message = signal('');
+  private payClient = inject(PayClient);
+  private toasts = inject(Toasts);
+  private seo = inject(Seo);
 
-  constructor() { this.load(); }
+  orders = signal<StoreOrder[]>([]);
+  loading = signal(true);
+  error = signal('');
+  filter = signal('ALL');
+  cancelTarget = signal<StoreOrder | null>(null);
+
+  visibleOrders = computed(() => {
+    const current = this.filter();
+    return current === 'ALL' ? this.orders() : this.orders().filter(o => o.status === current);
+  });
+
+  statusTabs = computed(() => {
+    const seen = new Set<string>();
+    const tabs: string[] = [];
+    for (const status of ['PENDING_PAYMENT', 'PAID', 'SHIPPED', 'DELIVERED', 'CANCELLED']) {
+      if (this.orders().some(o => o.status === status) && !seen.has(status)) {
+        seen.add(status);
+        tabs.push(status);
+      }
+    }
+    return tabs;
+  });
+
+  constructor() {
+    this.seo.set('My Orders', 'Track your NAMMAANGADI orders and payments.');
+    this.load();
+  }
 
   load() {
-    this.http.get<Order[]>('/api/orders').subscribe(list => this.orders.set(list));
-  }
-
-  pay(order: Order) {
-    this.http.post<any>(`/api/payments/${order.id}/create`, {}).subscribe({
-      next: p => new Razorpay({
-        key: p.keyId,
-        order_id: p.razorpayOrderId,
-        amount: p.amount,
-        currency: p.currency,
-        name: 'My Shop',
-        handler: (r: any) => this.verify(r)
-      }).open(),
-      error: () => this.message.set('Could not start payment. Check the backend keys.')
+    this.loading.set(true);
+    this.error.set('');
+    this.http.get<StoreOrder[]>('/api/orders').subscribe({
+      next: list => {
+        this.orders.set(list);
+        this.loading.set(false);
+      },
+      error: err => {
+        this.loading.set(false);
+        this.error.set(this.messageOf(err, 'Please check your connection and try again.'));
+      }
     });
   }
 
-  verify(r: any) {
-    this.http.post('/api/payments/verify', {
-      razorpayOrderId: r.razorpay_order_id,
-      paymentId: r.razorpay_payment_id,
-      signature: r.razorpay_signature
-    }).subscribe({
-      next: () => { this.message.set('Payment successful!'); this.load(); },
-      error: () => this.message.set('Payment could not be verified.')
+  countOf(status: string): number {
+    return this.orders().filter(o => o.status === status).length;
+  }
+
+  label(status: string): string {
+    return orderStatusLabel(status);
+  }
+
+  date(value: string): string {
+    return formatDate(value);
+  }
+
+  pay(order: StoreOrder) {
+    this.payClient.start(order.id, () => this.load());
+  }
+
+  askCancel(order: StoreOrder) {
+    this.cancelTarget.set(order);
+  }
+
+  confirmCancel() {
+    const target = this.cancelTarget();
+    if (!target) return;
+    this.cancelTarget.set(null);
+    this.http.post(`/api/orders/${target.id}/cancel`, {}).subscribe({
+      next: () => {
+        this.toasts.show(`Order #${target.id} cancelled.`);
+        this.load();
+      },
+      error: err => this.toasts.show(this.messageOf(err, 'Could not cancel that order.'))
     });
   }
 
-  cancel(order: Order) {
-    this.http.post(`/api/orders/${order.id}/cancel`, {}).subscribe(() => this.load());
+  private messageOf(err: unknown, fallback: string): string {
+    const body = (err as { error?: unknown })?.error;
+    if (body && typeof body === 'object') {
+      const record = body as Record<string, unknown>;
+      if (typeof record['error'] === 'string') return record['error'];
+    }
+    return fallback;
   }
 }
