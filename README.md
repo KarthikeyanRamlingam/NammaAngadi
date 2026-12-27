@@ -53,6 +53,8 @@ npm start
 
 Open `http://localhost:4200`. The development proxy forwards `/api` requests to the backend at `http://localhost:8080`.
 
+To scaffold an Angular component, run `npx ng generate component component-name` from `shop-frontend/`. Run `npx ng generate --help` to see other available schematics.
+
 ## Connect the backend to Neon
 
 Create a PostgreSQL database in Neon and get its connection details from the Neon dashboard. Set the following environment variables for the backend deployment (or in the shell before starting the backend locally):
@@ -86,3 +88,5 @@ Frontend, from `shop-frontend/`:
 npm run build
 npm test
 ```
+
+See the [Angular CLI documentation](https://angular.dev/tools/cli) for additional commands and reference.
